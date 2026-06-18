@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+
+  # ── Gestor de colas ──────────────────────────────────────
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: rabbitmqTaller1806
+    ports:
+      - "5672:5672"     
+      - "15672:15672"    
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── API REST ─────────────────────────────────────────────
+  api:
+    build: ./app
+    container_name: api_rest
+    ports:
+      - "8000:8000"
+    environment:
+      RABBITMQ_HOST: rabbitmq
+    depends_on:
+      rabbitmq:
+        condition: service_healthy

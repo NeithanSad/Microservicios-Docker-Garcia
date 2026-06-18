@@ -1,0 +1,10 @@
+{
+  "name": "taller-serverless",
+  "version": "1.0.0",
+  "description": "Función serverless - Taller Docker/Serverless",
+  "main": "handler.js",
+  "devDependencies": {
+    "serverless": "^3.38.0",
+    "serverless-offline": "^13.6.0"
+  }
+}
